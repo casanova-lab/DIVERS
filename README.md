@@ -1,5 +1,4 @@
-# DIVERS
-[Currently Under Updating]
+# DIVERS [Currently Under Update]
 Genome-wide detection of <ins>D</ins>eep <ins>I</ins>ntronic <ins>V</ins>ariants with <ins>E</ins>ffect on <ins>R</ins>ecursive <ins>S</ins>plicing
 
 ## Introduction
