@@ -4,22 +4,18 @@
 Genome-wide detection of <ins>D</ins>eep <ins>I</ins>ntronic <ins>V</ins>ariants with <ins>E</ins>ffect on <ins>R</ins>ecursive <ins>S</ins>plicing
 
 ## Introduction
-- Human transcripts with long introns can undergo recursive splicing (RS) - a stepwise splicing mechanism that seamlessly removes long intronic sequences by segmenting them into smaller fragments. 
+- In humans, transcripts containing long introns can undergo recursive splicing (RS), a multi-step splicing mechanism that seamlessly removes long intronic sequences in smaller segments.
 
-- Deep intronic variants that disrupt RS could alter splicing, leading to intronic retentions with/without frameshifts and premature stops, thus resulting in deleterious and potentially pathogenic gene products, contributing to human diseases and traits.
+- DIVERS is a mechanism-oriented computational tool designed to systematically detect and interpret deep intronic variants that may alter RS, leading to intronic insertions with/without frameshifts and premature stops, thus resulting in deleterious and potentially pathogenic gene products, contributing to human diseases and traits.
 
-- DIVERS is a genome-wide computational method to systematically detect and interpret deep intronic variants that may impact RS. DIVERS identifies five types of RS-variants: "RS_AGGT_loss", "RS_BP_loss", "RS_3SS_gain", "RS_5SS_gain", and "RS_CRYP".
-
-- This standalone version can be easily implemented by a one-line command, for large/small-scale analyses. We also provide the [webserver version](https://hgidsoft.rockefeller.edu/DIVERS) with a user-friendly interface, for small-scale analyses.
+- By integrating sequence architecture and multiple layers of genomic and transcriptomic evidence, DIVERS predicts human recursive splice sites, identifies variants that may disrupt RS, and annotates their potential molecular consequences: "RS_AGGT_loss", "RS_BP_loss", "RS_3SS_gain", "RS_5SS_gain", "RS_3SS_CRYP", and "RS_5SS_CRYP".
 
 ## News
-- Apr 2025: DIVERS webserver & GitHub were launched.  
-- Sep 2024: DIVERS was applied to multiple databases with deep analyses.
-- Apr 2024: DIVERS prototype was completed.
-- Jul 2023: DIVERS idea was conceived.
+- Dec 2026: Current DIVERS (version-2) was released, after redesign and reanalysis.  
+- Apr 2025: Initial DIVERS (version-1) was released.
 
 ## Usage 
-Current version: version-1
+Current version: version-2
 
 ### Dependency
 The code is written in [python3](https://www.python.org/downloads/), and requires [bedtools](https://bedtools.readthedocs.io/en/latest/) installed.
@@ -82,8 +78,8 @@ Parameter | Type | Description | Default
 ## Contact
 > **Developer:** Peng Zhang, Ph.D.
 
-> **Email:** pzhang@rockefeller.edu
+> **Email:** Peng.Zhang@UTSouthwestern.edu
 
 > **Laboratory:** Laboratory of Human Genetics of Infectious Diseases
 
-> **Institution:** The Rockefeller University, New York, NY, USA
+> **Institution:** UT Southwestern Medical Center, Dallas, TX, USA
