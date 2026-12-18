@@ -33,28 +33,6 @@ python DIVERS.py --input DIVERS_sample_variants.vcf.gz
   - Check the example: DIVERS_sample_variants.vcf
 
 **Output:** DIVERS-detected variants will be output in CSV format, with the following annotations.
-  - **SAMPLE**: sample name (only for DIVERS-batch.py)
-  - **CHROM, POS, ID, REF, ALT**: (exactly the same as input)
-  - **STRAND**: +/-
-  - **GENE**: gene symbol
-  - **TRANSCRIPT**: transcript ID (e.g. ENST123456789)
-  - **IVS#**: rank of the intron in this gene (e.g., IVS1, IVS2, IVS3)
-  - **RS#**: rank of the RS in this intron (e.g., RS1, RS2, RS3)
-  - **RS_CONSEQ**: predicted consequences (RS_AGGT_loss, RS_BP_loss, RS_3SS_gain, RS_5SS_gain, RS_CRYP), where Xnt suggests the potential size of intronic insertion
-  - **RS_SCORE**: weighted confidence score of the RS-site (1-9, the higher the better)
-  - **IVS_SIZE**: intron size
-  - **BP_POS**: BP position of the RS-site
-  - **PPT**: pyrimidine content (%) in the [BP+2, RS-5] region
-  - **RS_START**: start position of the essential RS-site AGGT
-  - **RS_END**: end position of the essential RS-site AGGT
-  - **RNASEQ**: support from RNA-seq splice junction reads? (Y/N)
-  - **CLIP**: support from U2AF eCLIP peaks? (Y/N)
-  - **RNALM**: support from RNA language model prediction? (Y/N)
-  - **PHYLOP**: all four essential RS-site nucleotides show positive phyloP conservation scores? (Y/N)
-  - **PHASTCONS**: RS-site overlaps a conserved element with PhastCons score > 0.5? (Y/N)
-  - **RARE**: no human variants with MAF > 0.01% at all four essential RS-site nucleotides? (Y/N)
-  - All other annotation fields from the input data (Note: for DIVERS-batch.py, all input VCFs must contain the same annotation fields)
-
 The output contains 29 standard fields, followed by any additional input columns.
 
 | Field | Description |
@@ -89,7 +67,8 @@ The output contains 29 standard fields, followed by any additional input columns
 | `RARE` | No population variant with allele frequency > 0.01% at the four essential RS nucleotides (Y/N) |
 | `REPEAT` | Overlap with annotated repetitive genomic regions (Y/N) |
 
-A dot (`.`) denotes unavailable or non-applicable information.
+- A dot (`.`) denotes unavailable or non-applicable information.
+- All other annotation fields from the input data (Note: for DIVERS-batch.py, all input VCFs must contain the same annotation fields)
 
 
 ## Reference
