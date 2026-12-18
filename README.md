@@ -33,7 +33,7 @@ Variants in VCF or tab-delimited text format, with 5 mandatory tab-delimited fie
   - Check the example: DIVERS_sample_variants.vcf
 
 ### Output
-The output contains 29 standard fields, followed by any additional input columns, in tab-delimited text format.
+DIVERS generates a tab-delimited annotation file with 29 annotation fields, and a log file. Both files are appended with a timestamp `MMDDHHMM` (month, day, hour, minute). 
 
 | Field | Description |
 |---|---|
