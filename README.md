@@ -9,10 +9,11 @@ Genome-wide detection of <ins>D</ins>eep <ins>I</ins>ntronic <ins>V</ins>ariants
 - DIVERS is a genome-wide, mechanism-oriented computational tool to systematically detect and interpret deep intronic variants that may affect RS. It integrates sequence architecture and biological evidence to characterize predicted RS-sites and annotate the potential molecular consequences: "RS_AGGT_loss", "RS_BP_loss", "RS_3SS_gain", "RS_5SS_gain", "RS_3SS_cryp", and "RS_5SS_cryp".
 
 ## News
-- Dec 2026: Current DIVERS (v1.0) was released, featuring an expanded RS-site reference and redesigned framework.
-- Apr 2025: Initial DIVERS (v0.0) was released.
+- Dec 2026: Current DIVERS v1.0 was released, featuring an expanded RS-site reference and redesigned framework.
+- Apr 2025: Initial DIVERS v0.0 was released.
 
-## Usage 
+## Usage
+DIVERS requires Python 3 and uses only standard-library modules, with no third-party package dependencies.
 ### Reference datasets
 Download the prebuilt `DIVERS_reference.sqlite` database from the [Releases page](https://github.com/casanova-lab/DIVERS/releases), and place it alongside `DIVERS.py` in the same folder.
 
@@ -38,7 +39,7 @@ DIVERS generates a tab-delimited output file with 29 annotation fields, and a lo
 |---|---|
 | `CHR` | Chromosome |
 | `POS` | Genomic position of the variant |
-| `ID` | Input variant identifier (optional) |
+| `ID` | Input variant identifier (. if unavailable) |
 | `REF` | Reference allele |
 | `ALT` | Alternative allele |
 | `GENE` | Gene symbol |
@@ -66,6 +67,10 @@ DIVERS generates a tab-delimited output file with 29 annotation fields, and a lo
 | `RARE` | No population variant with MAF > 0.01% at four essential RS nucleotides (Y/N) |
 | `REPEAT` | Overlap with annotated repetitive genomic regions (Y/N) |
 
+- One variant may have multiple annotations, if it affects multiple RS-sites or transcripts.
+- Output contains 29 standard fields, followed by any additional columns provided in the input file.
+- Unavailable annotation values are represented by `.`.
+
 ## Interpretation of DIVERS predictions
 
 ### RS-variant types
@@ -83,9 +88,6 @@ DIVERS generates a tab-delimited output file with 29 annotation fields, and a lo
 - A `^` denotes a strong splice site.
 - Multiple candidate lengths are separated by underscores.
 - Cryptic 3′SS and 5′SS consequences may be joined by `|` in the same row.
-- One variant may have multiple annotations, if it affects multiple RS-sites or transcripts.
-- Output contains 29 standard fields, followed by any additional columns provided in the input file.
-- Unavailable annotation values are represented by `.`.
 
 Examples (illustrative):
 
