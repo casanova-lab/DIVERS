@@ -4,22 +4,19 @@
 Genome-wide detection of <ins>D</ins>eep <ins>I</ins>ntronic <ins>V</ins>ariants with <ins>E</ins>ffect on <ins>R</ins>ecursive <ins>S</ins>plicing
 
 ## Introduction
-- Recursive splicing (RS) is a stepwise splicing mechanism that removes intronic sequences in smaller segments. Deep intronic variants that disrupt RS may lead to aberrant intronic sequence retention, potentially resulting in frameshifts, premature termination codons, or other alterations of gene products, thereby potentially contributing to human diseases and traits.
+- Recursive splicing (RS) is a stepwise splicing mechanism that removes intronic sequences in smaller segments. Deep intronic variants that disrupt RS may lead to intronic insertions, potentially resulting in frameshifts, premature terminations, or other alterations of gene products, thereby contributing to human diseases and traits.
 
-- DIVERS is a genome-wide, mechanism-oriented computational tool designed to systematically detect and interpret deep intronic variants that may affect RS. It integrates sequence architecture and biological evidence to characterize predicted RS-sites and annotate the potential molecular consequences of genetic variants, including "RS_AGGT_loss", "RS_BP_loss", "RS_3SS_gain", "RS_5SS_gain", "RS_3SS_CRYP", and "RS_5SS_CRYP".
+- DIVERS is a genome-wide, mechanism-oriented computational tool to systematically detect and interpret deep intronic variants that may affect RS. It integrates sequence architecture and biological evidence to characterize predicted RS-sites and annotate the potential molecular consequences: "RS_AGGT_loss", "RS_BP_loss", "RS_3SS_gain", "RS_5SS_gain", "RS_3SS_cryp", and "RS_5SS_cryp".
 
 ## News
-- Dec 2026: Current DIVERS (version-1) was released, after redesign and reanalysis.  
+- Dec 2026: Current DIVERS (version-1) was released, featuring an expanded RS-site reference and redesigned variant annotation framework
 - Apr 2025: Initial DIVERS (version-0) was released.
 
 ## Usage 
 Current version: version-1
 
-### Dependency
-The code is written in [python3](https://www.python.org/downloads/), and requires [bedtools](https://bedtools.readthedocs.io/en/latest/) installed.
-
-### Reference datasets
-Due to the file size limit, please download them from [DIVERS_Detection.bed](http://hgidsoft.rockefeller.edu/DIVERS/standalone.html) and put them into your DIVERS folder.
+### Dependency and reference datasets
+The code is written in [python3](https://www.python.org/downloads/). Download the prebuilt `DIVERS_reference.sqlite` database from the [Releases page](https://github.com/casanova-lab/DIVERS/releases), and place it alongside `DIVERS.py` in the same folder.
 
 ### File Format
 **Input:** Variants in VCF format (GRCh38/hg38), with 5 mandatory tab-delimited fields (CHROM, POS, ID, REF, ALT).
