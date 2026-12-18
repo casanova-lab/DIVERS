@@ -204,7 +204,7 @@ def accepted_cryptic(db,intron_id,data,chrom,var_type):
         dists=p[2:].split('_')
         if not all(DIST_RE.fullmatch(d) for d in dists):
             raise ValueError('Malformed cryptic distance: '+p)
-        label='RS_3SS_cryp:' if p.startswith('3:') else 'RS_5ss_cryp:'
+        label='RS_3SS_cryp:' if p.startswith('3:') else 'RS_5SS_cryp:'
         aspects.append(label+'_'.join(dists))
     if not aspects: return None
     intro=db.execute("""SELECT gene,transcript,ivs,chrom,start,end,length,fallback
