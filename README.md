@@ -36,8 +36,8 @@ DIVERS generates a tab-delimited annotation file with 29 annotation fields, and 
 | Field | Description |
 |---|---|
 | `CHR` | Chromosome |
-| `POS` | Genomic position of the variant (1-based) |
-| `ID` | Input variant identifier |
+| `POS` | Genomic position of the variant |
+| `ID` | Input variant identifier (optional) |
 | `REF` | Reference allele |
 | `ALT` | Alternative allele |
 | `GENE` | Gene symbol |
@@ -49,20 +49,20 @@ DIVERS generates a tab-delimited annotation file with 29 annotation fields, and 
 | `TRANSCRIPT` | Ensembl transcript ID |
 | `IVS` | Rank of the intron within the transcript (e.g., IVS1, IVS2) |
 | `IVS_LEN` | Intron length (nt) |
-| `RS_ID` | Rank of the RS-site within the intron (e.g., RS1, RS2), or CRYP for a potential cryptic RS-site |
+| `RS_ID` | Rank of the RS-site within the intron (e.g., RS1, RS2), or CRYP |
 | `RS_TIER` | RS prediction tier (T1/T2) |
 | `RS_CLASS` | RS-site classification (EI/NEI) |
-| `BP_POS` | Genomic position of the predicted branchpoint A |
+| `BP_POS` | Genomic position of the predicted branchpoint |
 | `PPT_LEN` | Length of the polypyrimidine tract (nt) |
-| `PPT_Y` | Pyrimidine content of the PPT (proportion, 0–1) |
-| `RS_START` | Genomic start position of the essential RS motif (1-based) |
-| `RS_END` | Genomic end position of the essential RS motif (inclusive) |
+| `PPT_Y` | Pyrimidine content of the PPT (0–1) |
+| `RS_START` | Genomic start position of the essential RS motif |
+| `RS_END` | Genomic end position of the essential RS motif |
 | `RNASEQ` | RNA-seq splice-junction evidence level (0–3) |
 | `ECLIP` | Overlap with U2AF eCLIP peaks (Y/N) |
 | `RNALM` | Support from RNA language model prediction (Y/N) |
 | `PHYLOP` | Positive phyloP scores at all four essential RS nucleotides (Y/N) |
-| `PHASTCONS` | Maximum phastCons score ≥ 0.5 within the BP–RS region (Y/N) |
-| `RARE` | No population variant with allele frequency > 0.01% at the four essential RS nucleotides (Y/N) |
+| `PHASTCONS` | Mean phastCons score ≥ 0.5 for the BP–RS region (Y/N) |
+| `RARE` | No population variant with MAF > 0.01% at four essential RS nucleotides (Y/N) |
 | `REPEAT` | Overlap with annotated repetitive genomic regions (Y/N) |
 
 ## Interpretation of DIVERS predictions
