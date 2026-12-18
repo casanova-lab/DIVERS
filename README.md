@@ -25,15 +25,14 @@ python DIVERS.py --input DIVERS_sample_variants.vcf.gz
 ```
 
 ### File Format
-**Input:** Variants in VCF format or tab-delimited text, with 5 mandatory tab-delimited fields (CHROM, POS, ID, REF, ALT).
+**Input:** Variants in VCF or tab-delimited text format, with 5 mandatory tab-delimited fields (CHROM, POS, ID, REF, ALT).
   - GRCh38/hg38 genome assembly.
   - Accepts gzip-compressed input.
   - Multi-allelic records are processed allele by allele.
   - Additional input columns are retained and appended to the output.
   - Check the example: DIVERS_sample_variants.vcf
 
-**Output:** DIVERS-detected variants will be output in CSV format, with the following annotations.
-The output contains 29 standard fields, followed by any additional input columns.
+**Output:** The output contains 29 standard fields, followed by any additional input columns, in tab-delimited text format.
 
 | Field | Description |
 |---|---|
@@ -66,8 +65,6 @@ The output contains 29 standard fields, followed by any additional input columns
 | `PHASTCONS` | Maximum phastCons score ≥ 0.5 within the BP–RS region (Y/N) |
 | `RARE` | No population variant with allele frequency > 0.01% at the four essential RS nucleotides (Y/N) |
 | `REPEAT` | Overlap with annotated repetitive genomic regions (Y/N) |
-
-- A dot (`.`) denotes unavailable or non-applicable information.
 - All other annotation fields from the input data (Note: for DIVERS-batch.py, all input VCFs must contain the same annotation fields)
 
 
