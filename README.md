@@ -4,18 +4,16 @@
 Genome-wide detection of <ins>D</ins>eep <ins>I</ins>ntronic <ins>V</ins>ariants with <ins>E</ins>ffect on <ins>R</ins>ecursive <ins>S</ins>plicing
 
 ## Introduction
-- In humans, transcripts containing long introns can undergo recursive splicing (RS), a multi-step splicing mechanism that seamlessly removes long intronic sequences in smaller segments.
+- Recursive splicing (RS) is a stepwise splicing mechanism that removes intronic sequences in smaller segments. Deep intronic variants that disrupt RS may lead to aberrant intronic sequence retention, potentially resulting in frameshifts, premature termination codons, or other alterations of gene products, thereby potentially contributing to human diseases and traits.
 
-- DIVERS is a mechanism-oriented computational tool designed to systematically detect and interpret deep intronic variants that may alter RS, leading to intronic insertions with/without frameshifts and premature stops, thus resulting in deleterious and potentially pathogenic gene products, contributing to human diseases and traits.
-
-- By integrating sequence architecture and multiple layers of genomic and transcriptomic evidence, DIVERS predicts human recursive splice sites, identifies variants that may disrupt RS, and annotates their potential molecular consequences: "RS_AGGT_loss", "RS_BP_loss", "RS_3SS_gain", "RS_5SS_gain", "RS_3SS_CRYP", and "RS_5SS_CRYP".
+- DIVERS is a genome-wide, mechanism-oriented computational tool designed to systematically detect and interpret deep intronic variants that may affect RS. It integrates sequence architecture and biological evidence to characterize predicted RS-sites and annotate the potential molecular consequences of genetic variants, including "RS_AGGT_loss", "RS_BP_loss", "RS_3SS_gain", "RS_5SS_gain", "RS_3SS_CRYP", and "RS_5SS_CRYP".
 
 ## News
-- Dec 2026: Current DIVERS (version-2) was released, after redesign and reanalysis.  
-- Apr 2025: Initial DIVERS (version-1) was released.
+- Dec 2026: Current DIVERS (version-1) was released, after redesign and reanalysis.  
+- Apr 2025: Initial DIVERS (version-0) was released.
 
 ## Usage 
-Current version: version-2
+Current version: version-1
 
 ### Dependency
 The code is written in [python3](https://www.python.org/downloads/), and requires [bedtools](https://bedtools.readthedocs.io/en/latest/) installed.
