@@ -1,6 +1,4 @@
 # DIVERS 
-# Currently Under Update
-# Expected Completion: Dec-18, 2026
 Genome-wide detection of <ins>D</ins>eep <ins>I</ins>ntronic <ins>V</ins>ariants with <ins>E</ins>ffect on <ins>R</ins>ecursive <ins>S</ins>plicing
 
 ## Introduction
