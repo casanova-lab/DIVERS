@@ -24,15 +24,16 @@ python DIVERS.py --input DIVERS_sample_variants.vcf
 python DIVERS.py --input DIVERS_sample_variants.vcf.gz
 ```
 
-### File Format
-**Input:** Variants in VCF or tab-delimited text format, with 5 mandatory tab-delimited fields (CHROM, POS, ID, REF, ALT).
+### Input
+Variants in VCF or tab-delimited text format, with 5 mandatory tab-delimited fields (CHROM, POS, ID, REF, ALT).
   - GRCh38/hg38 genome assembly.
   - Accepts gzip-compressed input.
   - Multi-allelic records are processed allele by allele.
   - Additional input columns are retained and appended to the output.
   - Check the example: DIVERS_sample_variants.vcf
 
-**Output:** The output contains 29 standard fields, followed by any additional input columns, in tab-delimited text format.
+### Output
+The output contains 29 standard fields, followed by any additional input columns, in tab-delimited text format.
 
 | Field | Description |
 |---|---|
