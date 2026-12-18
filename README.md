@@ -13,8 +13,6 @@ Genome-wide detection of <ins>D</ins>eep <ins>I</ins>ntronic <ins>V</ins>ariants
 - Apr 2025: Initial DIVERS (version-0) was released.
 
 ## Usage 
-Current version: version-1
-
 ### Reference datasets
 Download the prebuilt `DIVERS_reference.sqlite` database from the [Releases page](https://github.com/casanova-lab/DIVERS/releases), and place it alongside `DIVERS.py` in the same folder.
 
