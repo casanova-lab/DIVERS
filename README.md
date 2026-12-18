@@ -17,6 +17,7 @@ Current version: version-1
 
 ### Dependency and reference datasets
 The code is written in [python3](https://www.python.org/downloads/). 
+
 Download the prebuilt `DIVERS_reference.sqlite` database from the [Releases page](https://github.com/casanova-lab/DIVERS/releases), and place it alongside `DIVERS.py` in the same folder.
 
 ### File Format
