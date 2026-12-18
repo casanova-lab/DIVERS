@@ -15,9 +15,7 @@ Genome-wide detection of <ins>D</ins>eep <ins>I</ins>ntronic <ins>V</ins>ariants
 ## Usage 
 Current version: version-1
 
-### Dependency and reference datasets
-The code is written in [python3](https://www.python.org/downloads/). 
-
+### Reference datasets
 Download the prebuilt `DIVERS_reference.sqlite` database from the [Releases page](https://github.com/casanova-lab/DIVERS/releases), and place it alongside `DIVERS.py` in the same folder.
 
 ### File Format
@@ -49,8 +47,8 @@ Download the prebuilt `DIVERS_reference.sqlite` database from the [Releases page
   - All other annotation fields from the input data (Note: for DIVERS-batch.py, all input VCFs must contain the same annotation fields)
 
 ### Command & Parameters (DIVERS_VCF.py)
-```
-python DIVERS-single.py -i variants.vcf
+```bash
+python DIVERS.py --input DIVERS_sample_variants.vcf
 ```
 
 Parameter | Type | Description | Default
