@@ -9,8 +9,8 @@ Genome-wide detection of <ins>D</ins>eep <ins>I</ins>ntronic <ins>V</ins>ariants
 - DIVERS is a genome-wide, mechanism-oriented computational tool to systematically detect and interpret deep intronic variants that may affect RS. It integrates sequence architecture and biological evidence to characterize predicted RS-sites and annotate the potential molecular consequences: "RS_AGGT_loss", "RS_BP_loss", "RS_3SS_gain", "RS_5SS_gain", "RS_3SS_cryp", and "RS_5SS_cryp".
 
 ## News
-- Dec 2026: Current DIVERS (version-1) was released, featuring an expanded RS-site reference and redesigned framework.
-- Apr 2025: Initial DIVERS (version-0) was released.
+- Dec 2026: Current DIVERS (v1.0) was released, featuring an expanded RS-site reference and redesigned framework.
+- Apr 2025: Initial DIVERS (v0.0) was released.
 
 ## Usage 
 ### Reference datasets
@@ -24,14 +24,15 @@ python DIVERS.py --input DIVERS_sample_variants.vcf.gz
 
 ### Input
 Variants in VCF or tab-delimited text format, with 5 mandatory tab-delimited fields (CHROM, POS, ID, REF, ALT).
-  - GRCh38/hg38 genome assembly.
-  - Accepts gzip-compressed input.
-  - Multi-allelic records are processed allele by allele.
-  - Additional input columns are retained and appended to the output.
-  - Check the example: DIVERS_sample_variants.vcf
+- GRCh38/hg38 genome assembly.
+- Accepts gzip-compressed input.
+- The ID column is required but may contain `.` if unavailable.
+- Multi-allelic records are processed allele by allele.
+- Additional input columns are retained and appended to the output.
+- Check the example: DIVERS_sample_variants.vcf
 
 ### Output
-DIVERS generates a tab-delimited annotation file with 29 annotation fields, and a log file. Both files are appended with a timestamp `MMDDHHMM` (month, day, hour, minute). 
+DIVERS generates a tab-delimited output file with 29 annotation fields, and a log file. Both files are appended with a timestamp `MMDDHHMM` (month, day, hour, minute). 
 
 | Field | Description |
 |---|---|
@@ -81,7 +82,10 @@ DIVERS generates a tab-delimited annotation file with 29 annotation fields, and 
 - Numerical values following a colon indicate predicted intronic insertion lengths in nucleotides.
 - A `^` denotes a strong splice site.
 - Multiple candidate lengths are separated by underscores.
-- cryptic 3′SS and 5′SS consequences may be joined by `|` in the same row.
+- Cryptic 3′SS and 5′SS consequences may be joined by `|` in the same row.
+- One variant may have multiple annotations, if it affects multiple RS-sites or transcripts.
+- Output contains 29 standard fields, followed by any additional columns provided in the input file.
+- Unavailable annotation values are represented by `.`.
 
 Examples (illustrative):
 
@@ -108,6 +112,11 @@ Examples (illustrative):
 
 ## Reference
 - ***Zhang P. et al.*** Genome-wide detection of human deep intronic variants that affect recursive splicing. 2026.
+
+## License
+
+DIVERS is distributed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0).
+See [LICENSE](LICENSE) for details.
 
 ## Contact
 > **Developer:** Peng Zhang, Ph.D.
