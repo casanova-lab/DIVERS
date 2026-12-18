@@ -9,7 +9,7 @@ Genome-wide detection of <ins>D</ins>eep <ins>I</ins>ntronic <ins>V</ins>ariants
 - DIVERS is a genome-wide, mechanism-oriented computational tool to systematically detect and interpret deep intronic variants that may affect RS. It integrates sequence architecture and biological evidence to characterize predicted RS-sites and annotate the potential molecular consequences: "RS_AGGT_loss", "RS_BP_loss", "RS_3SS_gain", "RS_5SS_gain", "RS_3SS_cryp", and "RS_5SS_cryp".
 
 ## News
-- Dec 2026: Current DIVERS (version-1) was released, featuring an expanded RS-site reference and redesigned variant annotation framework
+- Dec 2026: Current DIVERS (version-1) was released, featuring an expanded RS-site reference and redesigned framework.
 - Apr 2025: Initial DIVERS (version-0) was released.
 
 ## Usage 
