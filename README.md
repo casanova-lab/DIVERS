@@ -33,7 +33,7 @@ Variants in VCF or tab-delimited text format, with 5 mandatory tab-delimited fie
 - Check the example: DIVERS_sample_variants.vcf
 
 ### Output
-DIVERS generates a tab-delimited output file with 29 annotation fields, and a log file. Both files are appended with a timestamp `MMDDHHMM` (month, day, hour, minute). 
+DIVERS generates a tab-delimited annotation file with 29 standard output fields, and a log file. Both files are appended with a timestamp `MMDDHHMM` (month, day, hour, minute). 
 
 | Field | Description |
 |---|---|
@@ -107,10 +107,10 @@ Examples (illustrative):
 ### RS-site scoring
 
 - **ARCH_SCORE (0–9)** characterizes intrinsic RS-site architecture based on the prediction tier, branchpoint motif, PPT pyrimidine content, and splice-site strengths of the RS-associated 3′SS and RS-reconstituted 5′SS.
-
 - **EVID_SCORE (0–9)** integrates RNA-seq splice-junction evidence, U2AF eCLIP overlap, RNA language model predictions, evolutionary conservation, and human population rarity.
-
 - Potential mutation-created cryptic RS-sites receive fixed architecture and evidence scores of 1 each; these values are conventions rather than independently calculated scores.
+- ARCH_SCORE and EVID_SCORE are RS-site scores, not pathogenicity scores.
+- Variants affecting RS-sites with higher scores are more likely to have functional consequences on recursive splicing, and therefore can be prioritized for further investigation.
 
 ## Reference
 - ***Zhang P. et al.*** Genome-wide detection of human deep intronic variants that affect recursive splicing. 2026.
