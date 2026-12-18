@@ -1,6 +1,6 @@
 # DIVERS 
 # Currently Under Update
-# Expected Completion: Dec-17, 2026
+# Expected Completion: Dec-18, 2026
 Genome-wide detection of <ins>D</ins>eep <ins>I</ins>ntronic <ins>V</ins>ariants with <ins>E</ins>ffect on <ins>R</ins>ecursive <ins>S</ins>plicing
 
 ## Introduction
@@ -17,6 +17,17 @@ Current version: version-1
 
 ### Reference datasets
 Download the prebuilt `DIVERS_reference.sqlite` database from the [Releases page](https://github.com/casanova-lab/DIVERS/releases), and place it alongside `DIVERS.py` in the same folder.
+
+### Command
+```bash
+python DIVERS.py --input DIVERS_sample_variants.vcf
+python DIVERS.py --input DIVERS_sample_variants.vcf.gz
+python DIVERS.py --input DIVERS_sample_variants.txt
+```
+| Parameter | Description |
+|---|---|---|
+| `--input` | Input VCF, TXT, or TSV file (plain text or gzip-compressed) |
+
 
 ### File Format
 **Input:** Variants in VCF format (GRCh38/hg38), with 5 mandatory tab-delimited fields (CHROM, POS, ID, REF, ALT).
@@ -45,26 +56,6 @@ Download the prebuilt `DIVERS_reference.sqlite` database from the [Releases page
   - **PHASTCONS**: RS-site overlaps a conserved element with PhastCons score > 0.5? (Y/N)
   - **RARE**: no human variants with MAF > 0.01% at all four essential RS-site nucleotides? (Y/N)
   - All other annotation fields from the input data (Note: for DIVERS-batch.py, all input VCFs must contain the same annotation fields)
-
-### Command & Parameters (DIVERS_VCF.py)
-```bash
-python DIVERS.py --input DIVERS_sample_variants.vcf
-```
-
-Parameter | Type | Description | Default
-----------|------|-------------|--------------
-*-i*|file|variants in VCF format, with 5 fields (CHROM, POS, ID, REF, ALT)|N.A.
-
-### Command & Parameters (DIVERS_VCF_batch.py)
-```
-python DIVERS-batch.py -d foldername/ -s samplelist.txt -o output.csv
-```
-
-Parameter | Type | Description | Default
-----------|------|-------------|--------------
-*-d*|str|directory of VCF files|N.A.
-*-s*|file|sample list (without .vcf extension) in the above directory|N.A.
-*-o*|str|output CSV filename|N.A.
 
 
 ## Reference
