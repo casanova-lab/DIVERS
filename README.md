@@ -74,50 +74,39 @@ The output contains 29 standard fields, followed by any additional input columns
 | RS consequence | Predicted molecular mechanism |
 |---|---|
 | `RS_AGGT_loss` | Disruption of the essential AGGT motif of an existing RS-site |
-| `RS_BP_loss` | Disruption of the branchpoint associated with an existing RS-site |
-| `RS_3SS_gain` | Gain of an upstream 3′ splice site associated with an existing RS-site |
-| `RS_5SS_gain` | Gain of a downstream 5′ splice site associated with an existing RS-site |
+| `RS_BP_loss` | Disruption of the branchpoint of an existing RS-site |
+| `RS_3SS_gain` | Gain of an upstream 3′ splice site of an existing RS-site |
+| `RS_5SS_gain` | Gain of a downstream 5′ splice site of an existing RS-site |
 | `RS_3SS_cryp` | Creation of a cryptic RS-site with a qualifying upstream 3′ splice site |
 | `RS_5SS_cryp` | Creation of a cryptic RS-site with a qualifying downstream 5′ splice site |
 
-Numerical values following a colon indicate predicted intronic insertion lengths in nucleotides. A caret (`^`) denotes a strong splice site according to the corresponding DIVERS prediction criteria. Multiple candidate lengths are separated by underscores; cryptic 3′SS and 5′SS consequences may be joined by `|` in the same row.
-
-<!-- Verify capitalization of cryptic consequence labels against the final release script: a previously reviewed implementation emitted RS_3ss_cryp and RS_5ss_cryp, whereas the manuscript uses RS_3SS_cryp and RS_5SS_cryp. -->
+- Numerical values following a colon indicate predicted intronic insertion lengths in nucleotides.
+- A `^` denotes a strong splice site.
+- Multiple candidate lengths are separated by underscores.
+- cryptic 3′SS and 5′SS consequences may be joined by `|` in the same row.
 
 Examples (illustrative):
 
 | Annotation | Interpretation |
 |---|---|
-| `RS_AGGT_loss` | Disruption of an existing RS motif; no specific insertion length is predicted |
-| `RS_5SS_gain:48^` | Potential 48-nt intronic insertion involving a strong gained 5′SS |
-| `RS_3SS_gain:15_28^` | Potential 15- or 28-nt insertion, with the latter involving a strong splice site |
-| `RS_3SS_cryp:25` | Potential 25-nt insertion associated with a mutation-created cryptic RS-site and upstream 3′SS |
+| `RS_5SS_gain:48^` | Potential 48-nt intronic insertion with a strong gained 5′SS |
+| `RS_3SS_gain:15_28^` | Potential 15- or 28-nt insertion, where the 28-nt one is a strong splice site |
+| `RS_3SS_cryp:25` | Potential 25-nt insertion from a cryptic RS-site and its upstream 3′SS |
 
 ### RS prediction tiers and classes
 
-- **T1:** RS-sites identified using more stringent prediction criteria.
+- **T1:** Primary RS-sites identified using more stringent prediction criteria.
 - **T2:** Additional RS-sites identified using less stringent criteria.
-- **EI (exclusively intronic):** RS-sites that do not overlap annotated exons or splice sites of alternative (REST) transcripts.
-- **NEI (non-exclusively intronic):** RS-sites that overlap annotated exons and/or splice sites of alternative (REST) transcripts.
+- **EI (exclusively intronic):** RS-sites that do not overlap annotated exons or splice sites of alternative transcripts.
+- **NEI (non-exclusively intronic):** RS-sites that overlap annotated exons and/or splice sites of alternative transcripts.
 
 ### RS-site scoring
 
-**ARCH_SCORE (0–9)** characterizes intrinsic RS-site architecture based on the prediction tier, branchpoint motif, PPT pyrimidine content, and splice-site strengths of the RS-associated 3′SS and reconstituted 5′SS.
+- **ARCH_SCORE (0–9)** characterizes intrinsic RS-site architecture based on the prediction tier, branchpoint motif, PPT pyrimidine content, and splice-site strengths of the RS-associated 3′SS and RS-reconstituted 5′SS.
 
-**EVID_SCORE (0–9)** integrates RNA-seq splice-junction evidence, U2AF eCLIP overlap, RNA language model predictions, evolutionary conservation, and human population rarity.
+- **EVID_SCORE (0–9)** integrates RNA-seq splice-junction evidence, U2AF eCLIP overlap, RNA language model predictions, evolutionary conservation, and human population rarity.
 
-Potential mutation-created cryptic RS-sites receive fixed architecture and evidence scores of 1 each; these values are conventions rather than independently calculated scores.
-
-The scores characterize RS-sites and should not be interpreted as calibrated probabilities of variant pathogenicity.
-
-### RNA-seq evidence levels
-
-| RNASEQ | Description |
-|---|---|
-| 0 | No detectable supporting splice junction |
-| 1 | One data source, one sample, one read |
-| 2 | One data source, at least two samples and two reads |
-| 3 | At least two data sources, two samples, and two reads |
+- Potential mutation-created cryptic RS-sites receive fixed architecture and evidence scores of 1 each; these values are conventions rather than independently calculated scores.
 
 ## Reference
 - ***Zhang P. et al.*** Genome-wide detection of human deep intronic variants that affect recursive splicing. 2026.
