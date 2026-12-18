@@ -9,8 +9,8 @@ Genome-wide detection of <ins>D</ins>eep <ins>I</ins>ntronic <ins>V</ins>ariants
 - DIVERS is a genome-wide, mechanism-oriented computational tool to systematically detect and interpret deep intronic variants that may affect RS. It integrates sequence architecture and biological evidence to characterize predicted RS-sites and annotate the potential molecular consequences: "RS_AGGT_loss", "RS_BP_loss", "RS_3SS_gain", "RS_5SS_gain", "RS_3SS_cryp", and "RS_5SS_cryp".
 
 ## News
-- Dec 2026: Current DIVERS v1.0 was released, featuring an expanded RS-site reference and redesigned framework.
-- Apr 2025: Initial DIVERS v0.0 was released.
+- Dec 2026: The current DIVERS v1.0 was released, featuring an expanded RS-site reference and redesigned framework.
+- Apr 2025: The initial DIVERS v0.0 was released.
 
 ## Usage
 DIVERS requires Python 3 and uses only standard-library modules, with no third-party package dependencies.
@@ -33,7 +33,7 @@ Variants in VCF or tab-delimited text format, with 5 mandatory tab-delimited fie
 - Check the example: DIVERS_sample_variants.vcf
 
 ### Output
-DIVERS generates a tab-delimited annotation file with 29 standard output fields, and a log file. Both files are appended with a timestamp `MMDDHHMM` (month, day, hour, minute). 
+DIVERS generates a tab-delimited annotation file with 29 standard output fields, and a log file. Both output filenames include a timestamp `MMDDHHMM` (month, day, hour, minute). 
 
 | Field | Description |
 |---|---|
@@ -67,7 +67,7 @@ DIVERS generates a tab-delimited annotation file with 29 standard output fields,
 | `RARE` | No population variant with MAF > 0.01% at four essential RS nucleotides (Y/N) |
 | `REPEAT` | Overlap with annotated repetitive genomic regions (Y/N) |
 
-- One variant may have multiple annotations, if it affects multiple RS-sites or transcripts.
+- A single variant may have multiple annotations if it affects multiple RS-sites or transcripts.
 - Output contains 29 standard fields, followed by any additional columns provided in the input file.
 - Unavailable annotation values are represented by `.`.
 
@@ -110,7 +110,7 @@ Examples (illustrative):
 - **EVID_SCORE (0–9)** integrates RNA-seq splice-junction evidence, U2AF eCLIP overlap, RNA language model predictions, evolutionary conservation, and human population rarity.
 - Potential mutation-created cryptic RS-sites receive fixed architecture and evidence scores of 1 each; these values are conventions rather than independently calculated scores.
 - ARCH_SCORE and EVID_SCORE are RS-site scores, not pathogenicity scores.
-- Variants affecting RS-sites with higher scores are more likely to have functional consequences on recursive splicing, and therefore can be prioritized for further investigation.
+- Variants affecting RS-sites with higher scores are more likely to have functional consequences on recursive splicing and can therefore be prioritized for further investigation.
 
 ## Reference
 - ***Zhang P. et al.*** Genome-wide detection of human deep intronic variants that affect recursive splicing. 2026.
